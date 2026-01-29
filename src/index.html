@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workfront Campaign Uploader</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Connection Section -->
+      <section id="connection-section" class="section">
+        <h2>Workfront Connection</h2>
+        <div class="form-group">
+          <label for="workfront-domain">Workfront Domain</label>
+          <input
+            type="text"
+            id="workfront-domain"
+            placeholder="yourcompany.my.workfront.com"
+          />
+          <span class="hint">e.g. yourcompany.my.workfront.com</span>
+        </div>
+        <div class="form-group">
+          <label for="api-token">API Access Token</label>
+          <input
+            type="password"
+            id="api-token"
+            placeholder="Enter your Workfront access token"
+          />
+          <span class="hint">
+            Personal API key or OAuth bearer token
+          </span>
+        </div>
+        <button id="connect-btn" class="btn btn-secondary">
+          Verify Connection
+        </button>
+        <div id="connection-status" class="status" hidden></div>
+      </section>
+
+      <!-- Upload Section -->
+      <section id="upload-section" class="section" hidden>
+        <h2>Save to Campaign</h2>
+        <div class="form-group">
+          <label for="campaign-id">Campaign (Project) ID</label>
+          <input
+            type="text"
+            id="campaign-id"
+            placeholder="Enter Workfront project/campaign ID"
+          />
+          <span class="hint">
+            The ID of the Workfront project representing your campaign
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="file-name">File Name</label>
+          <input
+            type="text"
+            id="file-name"
+            placeholder="my-design"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="export-format">Export Format</label>
+          <select id="export-format">
+            <option value="application/pdf">PDF</option>
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+          </select>
+        </div>
+
+        <button id="upload-btn" class="btn btn-primary">
+          Save to Workfront
+        </button>
+
+        <div id="progress-container" hidden>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <p id="progress-text" class="progress-text"></p>
+        </div>
+
+        <div id="upload-status" class="status" hidden></div>
+      </section>
+    </div>
+    <script type="module" src="index.js"></script>
+  </body>
+</html>

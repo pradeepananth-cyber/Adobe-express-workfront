@@ -1,0 +1,10 @@
+{
+  "name": "adobe-express-workfront-addon",
+  "version": "1.0.0",
+  "description": "Adobe Express add-on to save documents to Adobe Workfront campaigns",
+  "private": true,
+  "scripts": {
+    "start": "npx serve src --listen 5241 --ssl-cert certs/cert.pem --ssl-key certs/key.pem --cors",
+    "start:dev": "npx serve src --listen 5241 --cors"
+  }
+}
